@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 .az-store:hover{background:#fff;transform:translateY(-2px)}
 .az-store:focus-visible{outline:3px solid #a6e2ff;outline-offset:3px}
 .az-icon{font-family:Arial,sans-serif;font-size:27px;flex:0 0 28px;text-align:center;font-weight:bold}
-.az-spotify .az-icon{color:#168c45}.az-beatport .az-icon{color:#12895c}
+.az-spotify .az-icon{color:#168c45}.az-beatport .az-icon{color:#12895c}.az-apple .az-icon,.az-itunes .az-icon{color:#dc4266}.az-youtube .az-icon,.az-ytm .az-icon{color:#e92835;font-size:23px}.az-amazon .az-icon{color:#1a98ff}.az-deezer .az-icon{color:#a238ff}.az-tidal .az-icon{color:#111}
 .az-service{font-size:18px;line-height:1.35;letter-spacing:-.5px;font-weight:600;flex:1;min-width:0}
 .az-action{flex:0 1 auto;max-width:42%;font-size:12px;line-height:1.5;color:#3d4956;border:1px solid #adb5bd;padding:7px 9px;border-radius:3px;text-align:center}
 .page-share{width:100%;margin:12px 0;padding:18px 12px;border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#eef5fa;background:rgba(20,32,45,.91)}
@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}
 .page-share-status{font-size:12px;text-align:center;margin:10px 0 0;min-height:16px}.page-share-status:empty{display:none}
 .az-print-url{display:none}
 .az-preview{display:grid;gap:10px;margin-top:12px;min-width:0}
-.az-preview iframe{display:block;border:0;width:100%;max-width:100%;border-radius:10px;background:#111}
+.az-preview .az-video{height:auto;aspect-ratio:16/9}.az-preview iframe{display:block;border:0;width:100%;max-width:100%;border-radius:10px;background:#111}
 .az-footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#d6e0e9;padding:24px 8px 0}
 .az-footer>a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;color:#eef5f8}
 .az-footer>span{font-size:12px;letter-spacing:.04em}
@@ -65,10 +65,7 @@ a{color:inherit;text-decoration:none}
 <a class="az-brand" href="../../"><img src="../../assets/xerox-logo.png" alt="XEROX" width="974" height="159"></a>
 <img class="az-cover" src="../../assets/releases/night-shift.jpg" alt="Night Shift (Spectra Sonics &amp; Tsuyoshi Suzuki Remix) artwork" width="600" height="600" fetchpriority="high">
 <div class="az-heading"><p>Xerox &amp; Illumination</p><h1>Night Shift</h1><span class="mix">Spectra Sonics &amp; Tsuyoshi Suzuki Remix</span><span>Choose your music service</span></div>
-<nav class="az-stores" aria-label="Listen to Night Shift">
-<a href="https://www.beatport.com/track/night-shift/18645200" target="_blank" rel="noopener noreferrer" class="az-store az-beatport"><span class="az-icon" aria-hidden="true">b</span><span class="az-service">Beatport</span><span class="az-action">Download ↗&#xFE0E;</span></a>
-<a href="https://open.spotify.com/album/6QvCtnz0U7DkiZfmdaEYVZ" target="_blank" rel="noopener noreferrer" class="az-store az-spotify"><span class="az-icon" aria-hidden="true">♫&#xFE0E;</span><span class="az-service">Spotify</span><span class="az-action">Stream ↗&#xFE0E;</span></a>
-</nav>
+<nav class="az-stores" aria-label="Listen to Night Shift"><a href="https://www.beatport.com/track/night-shift/18645200" target="_blank" rel="noopener noreferrer" class="az-store az-beatport"><span class="az-icon" aria-hidden="true">b&#xFE0E;</span><span class="az-service">Beatport</span><span class="az-action">Download ↗&#xFE0E;</span></a><a href="https://open.spotify.com/album/6QvCtnz0U7DkiZfmdaEYVZ" target="_blank" rel="noopener noreferrer" class="az-store az-spotify"><span class="az-icon" aria-hidden="true">♫&#xFE0E;</span><span class="az-service">Spotify</span><span class="az-action">Stream ↗&#xFE0E;</span></a><a href="https://music.apple.com/us/album/night-shift-spectra-sonics-tsuyoshi-suzuki-remix/6794360885?i=6794360886" target="_blank" rel="noopener noreferrer" class="az-store az-apple"><span class="az-icon" aria-hidden="true">♫&#xFE0E;</span><span class="az-service">Apple Music</span><span class="az-action">Stream ↗&#xFE0E;</span></a><a href="https://music.apple.com/us/album/night-shift-spectra-sonics-tsuyoshi-suzuki-remix/6794360885?i=6794360886&amp;app=itunes" target="_blank" rel="noopener noreferrer" class="az-store az-itunes"><span class="az-icon" aria-hidden="true">♪&#xFE0E;</span><span class="az-service">iTunes</span><span class="az-action">Download ↗&#xFE0E;</span></a><a href="https://www.youtube.com/watch?v=K4osu5tGxmE" target="_blank" rel="noopener noreferrer" class="az-store az-youtube"><span class="az-icon" aria-hidden="true">▶&#xFE0E;</span><span class="az-service">YouTube</span><span class="az-action">Watch ↗&#xFE0E;</span></a><a href="https://music.youtube.com/watch?v=K4osu5tGxmE" target="_blank" rel="noopener noreferrer" class="az-store az-ytm"><span class="az-icon" aria-hidden="true">▶&#xFE0E;</span><span class="az-service">YouTube Music</span><span class="az-action">Stream ↗&#xFE0E;</span></a><a href="https://music.amazon.com/albums/B0HBCV8JQN?trackAsin=B0HBCY4KX1" target="_blank" rel="noopener noreferrer" class="az-store az-amazon"><span class="az-icon" aria-hidden="true">a&#xFE0E;</span><span class="az-service">Amazon Music</span><span class="az-action">Stream ↗&#xFE0E;</span></a><a href="https://listen.tidal.com/track/546067721" target="_blank" rel="noopener noreferrer" class="az-store az-tidal"><span class="az-icon" aria-hidden="true">◆&#xFE0E;</span><span class="az-service">TIDAL</span><span class="az-action">Stream ↗&#xFE0E;</span></a></nav>
 <section class="page-share" aria-label="Share this release">
 <p class="page-share-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share this release</p>
 <div class="release-share-preview"><img src="../../assets/releases/night-shift.jpg" alt="" loading="lazy"><div><strong>Xerox &amp; Illumination — Night Shift</strong><p>Xerox &amp; Illumination — Night Shift. Xerox &amp; Illumination reworked by Spectra Sonics and Tsuyoshi Suzuki. Listen now.</p><small>XEROXMUSIC.COM</small></div></div>
@@ -91,7 +88,7 @@ https://xeroxmusic.com/releases/night-shift/
 <p class="page-share-status" id="share-status" role="status" aria-live="polite"></p>
 </section>
 <p class="az-print-url">https://xeroxmusic.com/releases/night-shift/</p>
-<section class="az-preview" aria-label="Preview Night Shift"><iframe title="Night Shift on Spotify" src="https://open.spotify.com/embed/album/6QvCtnz0U7DkiZfmdaEYVZ?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section class="az-preview" aria-label="Preview Night Shift"><iframe title="Night Shift on Spotify" src="https://open.spotify.com/embed/album/6QvCtnz0U7DkiZfmdaEYVZ?utm_source=generator&amp;theme=0" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><iframe class="az-video" title="Xerox &amp; Illumination — Night Shift on YouTube" src="https://www.youtube-nocookie.com/embed/K4osu5tGxmE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></section>
 <footer class="az-footer"><a href="../">← All releases</a><a href="../../">More from Xerox ↗&#xFE0E;</a><span>HOMmega Productions · 2024-02-22</span><a href="../../">© 2026 Xerox / HOMmega Productions</a><span class="dev">Developed by <a href="mailto:rafi.osmo@gmail.com">OSMO Software</a></span></footer>
 </main></div>
 <script>
