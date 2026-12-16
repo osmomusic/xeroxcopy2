@@ -20,3 +20,31 @@
 })();
 
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt-play');if(!b)return;var i=document.createElement('iframe');i.src=b.dataset.embed||('https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0');i.title=b.dataset.title||'YouTube video';i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';i.allowFullscreen=true;b.replaceWith(i);i.focus();});
+
+/* extra spice: scroll progress, cursor light, count-up stats */
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function still(){ return reduce || document.documentElement.classList.contains('a11y-motion'); }
+  var bar = document.createElement('div'); bar.className = 'fx-progress'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
+  var tick = false;
+  function prog(){ tick = false; var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
+  addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(prog); } }, {passive:true}); prog();
+  if (matchMedia('(pointer:fine)').matches && !reduce) {
+    var g = document.createElement('div'); g.className = 'fx-glow'; g.setAttribute('aria-hidden','true'); document.body.appendChild(g);
+    var x = 0, y = 0, raf = 0;
+    addEventListener('mousemove', function(e){ x = e.clientX; y = e.clientY; g.classList.add('on'); if (!raf) raf = requestAnimationFrame(function(){ raf = 0; g.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }); }, {passive:true});
+    document.addEventListener('mouseleave', function(){ g.classList.remove('on'); });
+  }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  [].forEach.call(document.querySelectorAll('.stats strong'), function(s){
+    var n = s.firstChild; if (!n || n.nodeType !== 3) return;
+    var m = n.nodeValue.match(/^(\d+)(.*)$/); if (!m) return;
+    var end = +m[1], rest = m[2], start = end > 1900 ? 1980 : 0;
+    s.setAttribute('aria-label', s.textContent.trim());
+    var io = new IntersectionObserver(function(es){ if (!es[0].isIntersecting) return; io.disconnect(); if (still()) return;
+      var t0 = performance.now(), dur = 1400;
+      (function step(t){ var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); n.nodeValue = Math.round(start + (end - start) * e) + rest; if (p < 1) requestAnimationFrame(step); })(t0);
+    }, {threshold:.6});
+    io.observe(s);
+  });
+})();
