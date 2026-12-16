@@ -169,3 +169,21 @@ header nav .nav-pdf:hover{border-color:#f2b630;box-shadow:0 0 18px rgba(242,182,
 header nav a,header .brand span{white-space:nowrap}
 @media(min-width:701px) and (max-width:1200px){header nav{gap:24px}header nav>a:not(.nav-book):not(.nav-pdf){font-size:12.5px}header nav .nav-book{margin-inline-start:8px;font-size:13px}header nav .nav-pdf{font-size:13px;padding:9px 12px}.language-switch a{font-size:13px!important}header{gap:16px;padding-inline:24px}}
 @media(min-width:701px) and (max-width:900px){header .brand span{display:none}header nav{gap:16px}header nav>a:not(.nav-book):not(.nav-pdf){font-size:11px;letter-spacing:.04em}}
+
+/* ---- phones: show the header buttons in one compact row under the logo ---- */
+@media(max-width:700px){
+.tabbar{display:none!important}
+body{padding-bottom:0!important}
+header{flex-wrap:wrap;row-gap:10px;padding:12px 14px 6px!important}
+header nav#navigation{display:flex!important;order:3;width:100%;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none;border-top:1px solid #142a2b;padding-top:4px}
+header nav#navigation::-webkit-scrollbar{display:none}
+header nav#navigation a{border:0;padding:10px 0;flex:none}
+header nav>a:not(.nav-book):not(.nav-pdf){font-family:'Orbitron',Arial,sans-serif;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#f6eedb;text-decoration:none!important;background:linear-gradient(#f2b630,#f2b630) 50% 100%/0 2px no-repeat!important}
+html[dir=rtl] header nav>a:not(.nav-book):not(.nav-pdf){font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:13px;letter-spacing:0}
+header nav>a[aria-current=page]:not(.nav-book):not(.nav-pdf){color:#f2b630;background-size:100% 2px!important}
+header nav#navigation .nav-book{font-size:11px;border-radius:0;overflow:visible}
+header nav#navigation .nav-book::after{display:none}
+header nav#navigation .nav-pdf{width:auto!important;margin:0!important;font-size:11px;border:1.5px solid #d9a441!important;border-radius:10px;padding:6px 8px}
+header nav#navigation .nav-pdf .full{display:none}
+}
+header nav#navigation .nav-book .full{}@media(max-width:700px){header nav#navigation .nav-book .full{display:none}}
