@@ -51,7 +51,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* logo jolt when hovered or touched */
 (function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function jolt(el){ if (document.documentElement.classList.contains('a11y-motion') || el.classList.contains('jolt')) return; el.classList.add('jolt'); el.addEventListener('animationend', function f(e){ if (e.target !== el) return; el.classList.remove('jolt'); el.removeEventListener('animationend', f); }); }
   [].forEach.call(document.querySelectorAll('h1 .logo, .brand'), function(img){
     var el = img.closest('h1') || img;
