@@ -1,6 +1,6 @@
-/* Scroll-reveal for xeroxmusic.com. Skipped when the visitor prefers reduced motion. */
+/* Scroll-reveal for xeroxmusic.com. The site's accessibility menu can stop all motion. */
 (function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   var sel = 'main .section .eyebrow, main .section h2, main .section .large, main .prose p, main .seo-intro, main .release, main .stats > div, main .two-columns > *, main .mix-feature > *, main .mix-row, main .live-photo, main .collaborators, main .labels p, main .booking-contacts > *, main .legal h3, main .legal p, main .legal ul';
   var els = [].slice.call(document.querySelectorAll(sel)).filter(function(el){ return el.getBoundingClientRect().top > innerHeight * 0.9; });
   if (!els.length) return;
@@ -23,7 +23,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 /* extra spice: scroll progress, cursor light, count-up stats */
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
   function still(){ return reduce || document.documentElement.classList.contains('a11y-motion'); }
   var bar = document.createElement('div'); bar.className = 'fx-progress'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
   var tick = false;
@@ -57,4 +57,19 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     el.addEventListener('mouseenter', function(){ jolt(el); });
     el.addEventListener('touchstart', function(){ jolt(el); }, {passive:true});
   });
+})();
+
+/* phones: tap feedback (glow ripple at the finger + links/buttons pop) */
+(function(){
+  if (!matchMedia('(hover:none)').matches) return;
+  var SEL = 'nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a,.tabbar a,.button,.release .art,.yt-play,.rel-card';
+  document.addEventListener('touchstart', function(e){
+    if (document.documentElement.classList.contains('a11y-motion')) return;
+    var t = e.touches[0]; if (!t) return;
+    var r = document.createElement('div'); r.className = 'fx-touch'; r.setAttribute('aria-hidden','true');
+    r.style.setProperty('--p', 'translate3d(' + t.clientX + 'px,' + t.clientY + 'px,0)'); r.style.transform = 'var(--p)';
+    document.body.appendChild(r); setTimeout(function(){ r.remove(); }, 650);
+    var el = e.target.closest && e.target.closest(SEL);
+    if (el) { el.classList.add('tap'); setTimeout(function(){ el.classList.remove('tap'); }, 450); }
+  }, {passive:true});
 })();

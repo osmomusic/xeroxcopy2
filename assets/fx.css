@@ -46,7 +46,7 @@ header nav>a:not(.nav-book):not(.nav-pdf):hover{background-size:100% 1px}
 .tabbar a{transition:color .2s,border-color .2s,background .2s}
 .tabbar a:active{background:rgba(242,182,48,.12)}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.fx [data-reveal]{opacity:1;transform:none}}
+
 html.a11y-motion [data-reveal]{opacity:1!important;transform:none!important}
 @media print{html.fx [data-reveal]{opacity:1;transform:none}}
 
@@ -100,7 +100,7 @@ footer.wrap:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
 @keyframes fx-line{to{background-position:-200% 0}}
 /* eyebrow numbers glow */
 main .eyebrow b{text-shadow:0 0 10px rgba(242,182,48,.55)}
-@media(prefers-reduced-motion:reduce){.hero:before,main .section h2,.yt-icon:before,.yt-label:before,footer.wrap:before{animation:none}.fx-glow,.fx-progress{display:none}}
+
 html.a11y-motion .fx-glow{display:none}
 
 /* logo jolt on hover / touch */
@@ -108,7 +108,7 @@ h1:has(.logo),.brand{display:block;transform-origin:50% 60%;cursor:pointer}
 .jolt{animation:fx-jolt .75s cubic-bezier(.3,.7,.3,1)}
 .jolt .logo,.jolt .brand-logo{animation:none;filter:drop-shadow(-3px 0 0 rgba(30,200,216,.55)) drop-shadow(3px 0 0 rgba(242,182,48,.55)) drop-shadow(0 0 18px rgba(242,182,48,.45))}
 @keyframes fx-jolt{0%{transform:none}12%{transform:translate(-6px,1px) skewX(-8deg) scale(1.03)}24%{transform:translate(5px,-2px) skewX(6deg) scale(1.05)}36%{transform:translate(-3px,0) skewX(-3deg) rotate(-1deg)}50%{transform:translate(2px,1px) rotate(.8deg) scale(1.02)}66%{transform:translate(-1px,0) scale(1.01)}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.jolt{animation:none}}
+
 
 /* always-on gentle motion for the hero image and logo (stopped by the site's "stop animations" option) */
 @keyframes fx-float2{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-16px,0) rotate(.6deg)}}
@@ -131,3 +131,18 @@ html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section
 html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a):hover{transform:scale(1.1);text-shadow:0 0 12px rgba(242,182,48,.75),0 0 2px rgba(255,236,180,.6)}
 html:not(.a11y-motion) .button:hover{transform:scale(1.06)}
 }
+
+/* ---- phones & tablets: tap feedback instead of hover ---- */
+@media (hover:none){
+html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a,.tabbar a){display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1),text-shadow .3s,color .2s}
+.tabbar a{display:block!important}
+html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a,.tabbar a).tap{transform:scale(1.12);text-shadow:0 0 12px rgba(242,182,48,.8),0 0 2px rgba(255,236,180,.6);color:#ffd36b}
+html:not(.a11y-motion) .button{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+html:not(.a11y-motion) .button.tap{transform:scale(1.07);box-shadow:0 0 22px rgba(242,182,48,.45)}
+html:not(.a11y-motion) :is(.release .art,.yt-play,.rel-card).tap img{transform:scale(1.05)}
+html:not(.a11y-motion) .release .art.tap{box-shadow:0 0 0 2px #f2b630,0 0 26px rgba(242,182,48,.35)}
+.fx-touch{position:fixed;left:0;top:0;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(242,182,48,.28),rgba(30,200,216,.10) 45%,transparent 70%);animation:fx-touch .6s ease-out forwards}
+@keyframes fx-touch{from{transform:var(--p) scale(.3);opacity:1}to{transform:var(--p) scale(1.4);opacity:0}}
+}
+html.a11y-motion .fx-touch{display:none}
+@media(max-width:700px){html:not(.a11y-motion) .hero .portrait{animation-duration:5s!important}@keyframes fx-float2{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-12px,0) rotate(.6deg)}}}
