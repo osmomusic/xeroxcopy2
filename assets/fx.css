@@ -102,3 +102,10 @@ footer.wrap:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
 main .eyebrow b{text-shadow:0 0 10px rgba(242,182,48,.55)}
 @media(prefers-reduced-motion:reduce){.hero:before,main .section h2,.yt-icon:before,.yt-label:before,footer.wrap:before{animation:none}.fx-glow,.fx-progress{display:none}}
 html.a11y-motion .fx-glow{display:none}
+
+/* logo jolt on hover / touch */
+h1:has(.logo),.brand{display:block;transform-origin:50% 60%;cursor:pointer}
+.jolt{animation:fx-jolt .75s cubic-bezier(.3,.7,.3,1)}
+.jolt .logo,.jolt .brand-logo{animation:none;filter:drop-shadow(-3px 0 0 rgba(30,200,216,.55)) drop-shadow(3px 0 0 rgba(242,182,48,.55)) drop-shadow(0 0 18px rgba(242,182,48,.45))}
+@keyframes fx-jolt{0%{transform:none}12%{transform:translate(-6px,1px) skewX(-8deg) scale(1.03)}24%{transform:translate(5px,-2px) skewX(6deg) scale(1.05)}36%{transform:translate(-3px,0) skewX(-3deg) rotate(-1deg)}50%{transform:translate(2px,1px) rotate(.8deg) scale(1.02)}66%{transform:translate(-1px,0) scale(1.01)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.jolt{animation:none}}
