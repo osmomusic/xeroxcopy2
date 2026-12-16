@@ -124,19 +124,10 @@ html:not(.a11y-motion) .hero h1.jolt{animation:fx-jolt .75s cubic-bezier(.3,.7,.
 html:not(.a11y-motion) .hero h1.jolt .logo{animation:none!important}
 html:not(.a11y-motion) .brand.jolt{animation:fx-jolt .75s cubic-bezier(.3,.7,.3,1)!important}
 
-/* hover focus: text grows a little and glows */
+/* hover focus: only links (to a page or service) grow a little and glow */
 @media (hover:hover){
-html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a),
-html:not(.a11y-motion) main :is(p,h2,h3,blockquote,li,.stats strong,.stats span,.eyebrow,.genre),
-html:not(.a11y-motion) .button{transition:transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .35s,filter .35s,color .25s!important}
-html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a){display:inline-block}
-html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a):hover{transform:scale(1.1);text-shadow:0 0 12px rgba(242,182,48,.75),0 0 2px rgba(255,236,180,.6)}
+html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a),html:not(.a11y-motion) .button{transition:transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .35s,color .25s!important}
+html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a){display:inline-block}
+html:not(.a11y-motion) :is(nav a,.language-switch a,footer a,.text-link,.section-title>a,.mix-row>a,.two-columns a,.listen-links a,.legal-links a,.sc-credit a,main p a,.booking-contacts a):hover{transform:scale(1.1);text-shadow:0 0 12px rgba(242,182,48,.75),0 0 2px rgba(255,236,180,.6)}
 html:not(.a11y-motion) .button:hover{transform:scale(1.06)}
-html:not(.a11y-motion) main :is(p,h3,blockquote,li,.stats strong,.stats span,.eyebrow,.genre){transform-origin:0 50%}
-html[dir=rtl]:not(.a11y-motion) main :is(p,h3,blockquote,li,.stats strong,.stats span,.eyebrow,.genre){transform-origin:100% 50%}
-html:not(.a11y-motion) main :is(p,h3,blockquote,li,.stats strong,.stats span,.eyebrow,.genre):hover{transform:scale(1.025);text-shadow:0 0 14px rgba(242,182,48,.35);color:#fffaf0}
-html:not(.a11y-motion) main .eyebrow:hover,html:not(.a11y-motion) main .genre:hover{color:#ffd36b}
-html:not(.a11y-motion) main h2{transform-origin:0 60%}
-html[dir=rtl]:not(.a11y-motion) main h2{transform-origin:100% 60%}
-html:not(.a11y-motion) main h2:hover{transform:scale(1.03);filter:drop-shadow(0 0 14px rgba(242,182,48,.4))}
 }
