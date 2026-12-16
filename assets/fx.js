@@ -19,4 +19,4 @@
   addEventListener('beforeprint', function(){ els.forEach(function(el){ el.classList.add('in'); }); });
 })();
 
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt-play');if(!b)return;var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';i.title=b.dataset.title||'YouTube video';i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';i.allowFullscreen=true;b.replaceWith(i);i.focus();});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.yt-play');if(!b)return;var i=document.createElement('iframe');i.src=b.dataset.embed||('https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0');i.title=b.dataset.title||'YouTube video';i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';i.allowFullscreen=true;b.replaceWith(i);i.focus();});
