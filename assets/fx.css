@@ -146,3 +146,26 @@ html:not(.a11y-motion) .release .art.tap{box-shadow:0 0 0 2px #f2b630,0 0 26px r
 }
 html.a11y-motion .fx-touch{display:none}
 @media(max-width:700px){html:not(.a11y-motion) .hero .portrait{animation-duration:5s!important}@keyframes fx-float2{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-12px,0) rotate(.6deg)}}}
+
+/* ---- header buttons (new look) ---- */
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/orbitron-800.woff2) format('woff2')}
+@media(min-width:701px){
+header{background:rgba(3,6,7,.96);padding-block:20px}
+header nav{gap:44px}
+header nav>a:not(.nav-book):not(.nav-pdf){font-family:'Orbitron',Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#f6eedb;padding:10px 0;text-decoration:none!important;background:linear-gradient(#f2b630,#f2b630) 50% 100%/0 2px no-repeat!important;transition:background-size .3s ease,color .2s,transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .35s!important}
+html[dir=rtl] header nav>a:not(.nav-book):not(.nav-pdf){font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:16px;letter-spacing:0}
+header nav>a:not(.nav-book):not(.nav-pdf):hover{background-size:100% 2px!important}
+header nav>a[aria-current=page]:not(.nav-book):not(.nav-pdf){color:#f2b630;background-size:100% 2px!important;text-shadow:0 0 14px rgba(242,182,48,.35)}
+header nav .nav-book{border:0;padding:10px 0;font-size:15px;margin-inline-start:28px;border-radius:0;overflow:visible}
+header nav .nav-book::after{display:none}
+header nav .nav-pdf{border:1.5px solid #d9a441;border-radius:12px;padding:11px 16px;font-size:15px;color:#f6eedb}
+header nav .nav-pdf:hover{border-color:#f2b630;box-shadow:0 0 18px rgba(242,182,48,.3)}
+}
+.language-switch{gap:8px;font-size:15px}
+.language-switch a{border:0!important;background:none!important;padding:8px 2px!important;font-size:15px!important;font-weight:700;color:#f6eedb!important;border-radius:0}
+.language-switch a[aria-current=page]{color:#f2b630!important}
+.language-switch .ls-sep{color:#8fb3b0}
+.language-switch a:hover{color:#ffd36b!important}
+header nav a,header .brand span{white-space:nowrap}
+@media(min-width:701px) and (max-width:1200px){header nav{gap:24px}header nav>a:not(.nav-book):not(.nav-pdf){font-size:12.5px}header nav .nav-book{margin-inline-start:8px;font-size:13px}header nav .nav-pdf{font-size:13px;padding:9px 12px}.language-switch a{font-size:13px!important}header{gap:16px;padding-inline:24px}}
+@media(min-width:701px) and (max-width:900px){header .brand span{display:none}header nav{gap:16px}header nav>a:not(.nav-book):not(.nav-pdf){font-size:11px;letter-spacing:.04em}}
